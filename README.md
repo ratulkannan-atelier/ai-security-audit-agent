@@ -1,6 +1,6 @@
 # AI Security Audit Agent
 
-**Finds, explains, and verifies security issues in a software project, worst first.**
+**Finds, explains, and verifies security issues in a software project.**
 
 *Kaggle AI Agents Intensive, Vibe Coding Capstone. Agents for Business track.*
 
