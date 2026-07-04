@@ -1,0 +1,169 @@
+<svg viewBox="0 0 1280 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Security Audit Agent architecture">
+  <style>
+    text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #23303B; }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    .title { font-size: 27px; font-weight: 700; fill: #1F3A56; }
+    .subtitle { font-size: 14px; fill: #6B7280; }
+    .barlabel { font-size: 15px; font-weight: 600; fill: #FFFFFF; }
+    .boxsub { font-size: 10.5px; fill: #6B7280; }
+    .chip { font-size: 12px; fill: #1F3A56; }
+    .chip2 { font-size: 11px; fill: #1F3A56; }
+    .chipmono { font-size: 11.5px; fill: #1F3A56; }
+    .chipsub { font-size: 10.5px; fill: #5A6B7B; }
+    .model-h { font-size: 12.5px; font-weight: 700; fill: #8A4B00; }
+    .model-s { font-size: 10.5px; fill: #A15C13; }
+    .note { font-size: 11px; fill: #6B7280; }
+    .note-i { font-size: 10.5px; fill: #6B7280; font-style: italic; }
+    .legend { font-size: 12.5px; fill: #23303B; }
+    .bullet { font-size: 11.5px; fill: #2A2A2A; }
+    .verb { font-size: 10.5px; fill: #5A6B7B; }
+    .slotlabel { font-size: 12px; font-weight: 700; fill: #1F3A56; }
+    .slotsub { font-size: 10.5px; fill: #5A6B7B; }
+  </style>
+
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#5A6B7B"/>
+    </marker>
+  </defs>
+
+  <!-- frame -->
+  <rect x="6" y="6" width="1268" height="588" rx="14" fill="#FFFFFF" stroke="#E1E5EA" stroke-width="1.5"/>
+
+  <!-- title -->
+  <text class="title" x="40" y="52">AI Security Audit Agent</text>
+  <text class="subtitle" x="41" y="76">Finds, explains, and verifies security issues</text>
+
+  <!-- legend -->
+  <rect x="726" y="34" width="22" height="16" rx="3" fill="#35618E"/>
+  <text class="legend" x="756" y="47">Deterministic  ·  every finding traces to a real tool run</text>
+  <rect x="726" y="62" width="22" height="16" rx="3" fill="#FBE7C2" stroke="#C2751A" stroke-width="1.5"/>
+  <text class="legend" x="756" y="75">Model  ·  only 2 touchpoints (write fix, judge fix)</text>
+
+  <!-- ===== top connectors ===== -->
+  <line x1="190" y1="268" x2="232" y2="268" stroke="#5A6B7B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="445" y1="271" x2="487" y2="271" stroke="#5A6B7B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1035" y1="272" x2="1077" y2="272" stroke="#5A6B7B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== Target repo ===== -->
+  <rect x="40" y="210" width="150" height="110" rx="8" fill="#FFFFFF" stroke="#35618E" stroke-width="2"/>
+  <path d="M40,218 a8,8 0 0 1 8,-8 h134 a8,8 0 0 1 8,8 v22 h-150 z" fill="#35618E"/>
+  <text class="barlabel" x="115" y="231" text-anchor="middle">Target repo</text>
+  <text class="chip" x="115" y="268" text-anchor="middle">Point at a repo</text>
+  <text class="chipmono mono" x="115" y="291" text-anchor="middle" fill="#5A6B7B">e.g. demo_repo/</text>
+  <text class="boxsub" x="115" y="311" text-anchor="middle">any project to audit</text>
+
+  <!-- ===== MCP scanner server ===== -->
+  <rect x="235" y="170" width="210" height="200" rx="8" fill="#FFFFFF" stroke="#35618E" stroke-width="2"/>
+  <path d="M235,178 a8,8 0 0 1 8,-8 h194 a8,8 0 0 1 8,8 v22 h-210 z" fill="#35618E"/>
+  <text class="barlabel" x="340" y="191" text-anchor="middle">MCP scanner server</text>
+  <text class="boxsub" x="340" y="215" text-anchor="middle">3 real scanners, wrapped as tools</text>
+
+  <rect x="247" y="226" width="186" height="40" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chipmono mono" x="340" y="243" text-anchor="middle">scan_secrets</text>
+  <text class="chipsub" x="340" y="259" text-anchor="middle">gitleaks 8.30.1</text>
+
+  <rect x="247" y="272" width="186" height="40" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chipmono mono" x="340" y="289" text-anchor="middle">scan_cloud_config</text>
+  <text class="chipsub" x="340" y="305" text-anchor="middle">checkov 3.3.6</text>
+
+  <rect x="247" y="318" width="186" height="40" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chipmono mono" x="340" y="335" text-anchor="middle">scan_dependencies</text>
+  <text class="chipsub" x="340" y="351" text-anchor="middle">trivy 0.71.2</text>
+
+  <!-- ===== Inspector agent ===== -->
+  <rect x="490" y="120" width="250" height="310" rx="8" fill="#FFFFFF" stroke="#35618E" stroke-width="2"/>
+  <path d="M490,128 a8,8 0 0 1 8,-8 h234 a8,8 0 0 1 8,8 v22 h-250 z" fill="#35618E"/>
+  <text class="barlabel" x="615" y="141" text-anchor="middle">Inspector agent</text>
+  <text class="boxsub" x="615" y="164" text-anchor="middle">raw tool output to ranked findings</text>
+
+  <rect x="502" y="172" width="226" height="30" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chip" x="615" y="191" text-anchor="middle">1 · map finding to category</text>
+  <rect x="502" y="208" width="226" height="30" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chip" x="615" y="227" text-anchor="middle">2 · group by category</text>
+  <rect x="502" y="244" width="226" height="30" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chip" x="615" y="263" text-anchor="middle">3 · assign severity (round up)</text>
+  <rect x="502" y="280" width="226" height="30" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chip" x="615" y="299" text-anchor="middle">4 · rank worst-first</text>
+
+  <rect x="502" y="316" width="226" height="42" rx="6" fill="#FBE7C2" stroke="#C2751A" stroke-width="1.8"/>
+  <text class="model-h" x="615" y="334" text-anchor="middle">5 · write fix</text>
+  <text class="model-s" x="615" y="350" text-anchor="middle">one model step per finding</text>
+
+  <text class="note mono" x="615" y="384" text-anchor="middle">writes to inspector_findings</text>
+
+  <!-- ===== Reviewer agent ===== -->
+  <rect x="785" y="120" width="250" height="310" rx="8" fill="#FFFFFF" stroke="#35618E" stroke-width="2"/>
+  <path d="M785,128 a8,8 0 0 1 8,-8 h234 a8,8 0 0 1 8,8 v22 h-250 z" fill="#35618E"/>
+  <text class="barlabel" x="910" y="141" text-anchor="middle">Reviewer agent</text>
+  <text class="boxsub" x="910" y="164" text-anchor="middle">independent second pass</text>
+
+  <rect x="797" y="172" width="226" height="30" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chip" x="910" y="191" text-anchor="middle">reads inspector_findings</text>
+  <rect x="797" y="208" width="226" height="30" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chip" x="910" y="227" text-anchor="middle">pre-checks + drift canaries</text>
+
+  <rect x="797" y="244" width="226" height="42" rx="6" fill="#FBE7C2" stroke="#C2751A" stroke-width="1.8"/>
+  <text class="model-h" x="910" y="262" text-anchor="middle">judge fix: faithful &amp; safe?</text>
+  <text class="model-s" x="910" y="278" text-anchor="middle">one model step per finding</text>
+
+  <rect x="797" y="294" width="226" height="44" rx="6" fill="#EAF1F8" stroke="#C3D5E8" stroke-width="1"/>
+  <text class="chip2" x="910" y="312" text-anchor="middle">finding stays shown (severity + rank)</text>
+  <text class="chip2" x="910" y="329" text-anchor="middle">unfaithful fix: hold for human review</text>
+
+  <text class="note mono" x="910" y="356" text-anchor="middle">writes to reviewer_findings (overlay)</text>
+  <text class="note-i" x="910" y="374" text-anchor="middle">never writes back to inspector</text>
+
+  <!-- ===== Audit report ===== -->
+  <rect x="1080" y="200" width="160" height="150" rx="8" fill="#FFFFFF" stroke="#35618E" stroke-width="2"/>
+  <path d="M1080,208 a8,8 0 0 1 8,-8 h144 a8,8 0 0 1 8,8 v22 h-160 z" fill="#35618E"/>
+  <text class="barlabel" x="1160" y="221" text-anchor="middle">Audit report</text>
+  <text class="bullet" x="1094" y="252">•  worst-first findings</text>
+  <text class="bullet" x="1094" y="274">•  reviewed fixes</text>
+  <text class="bullet" x="1094" y="296">•  unfaithful fixes</text>
+  <text class="bullet" x="1108" y="312" fill="#6B7280">held for review</text>
+
+  <!-- ===== Shared session state (one-way object) ===== -->
+  <!-- inspector writes down into state -->
+  <line x1="615" y1="432" x2="650" y2="484" stroke="#5A6B7B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="verb" x="566" y="466">write</text>
+  <!-- reviewer reads up from state -->
+  <line x1="720" y1="486" x2="805" y2="433" stroke="#5A6B7B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="verb" x="738" y="452">read</text>
+  <!-- reviewer writes overlay down into state -->
+  <line x1="905" y1="432" x2="872" y2="484" stroke="#5A6B7B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="verb" x="912" y="452">write</text>
+
+  <rect x="540" y="452" width="445" height="124" rx="9" fill="#F4F8FC" stroke="#35618E" stroke-width="2"/>
+  <path d="M540,461 a9,9 0 0 1 9,-9 h427 a9,9 0 0 1 9,9 v17 h-445 z" fill="#4E739B"/>
+  <text x="556" y="470" font-size="13" font-weight="600" fill="#FFFFFF">Shared session state</text>
+  <text class="mono" x="968" y="470" text-anchor="end" font-size="11" fill="#DCE6F0">session_state</text>
+
+  <rect x="560" y="488" width="196" height="76" rx="7" fill="#FFFFFF" stroke="#9CB6D4" stroke-width="1.2"/>
+  <text class="slotlabel mono" x="658" y="512" text-anchor="middle">inspector_findings</text>
+  <text class="slotsub" x="658" y="532" text-anchor="middle">written by inspector</text>
+  <text class="slotsub" x="658" y="550" text-anchor="middle">reviewer reads only</text>
+
+  <rect x="770" y="488" width="196" height="76" rx="7" fill="#FFFFFF" stroke="#9CB6D4" stroke-width="1.2"/>
+  <text class="slotlabel mono" x="868" y="512" text-anchor="middle">reviewer_findings</text>
+  <text class="slotsub" x="868" y="532" text-anchor="middle">overlay, written by reviewer</text>
+  <text class="slotsub" x="868" y="550" text-anchor="middle">joined on category</text>
+
+  <!-- ===== Swap-and-agree inset (reviewer judgment detail) ===== -->
+  <circle cx="1023" cy="275" r="3" fill="#C2751A"/>
+  <polyline points="1023,275 1029,275 1029,360 1046,360" fill="none" stroke="#C2751A" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+  <rect x="1040" y="360" width="200" height="200" rx="9" fill="#FDF6EA" stroke="#C2751A" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="1140" y="386" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8A4B00">Swap-and-agree</text>
+  <text x="1140" y="404" text-anchor="middle" font-size="10" fill="#A15C13">order-robust check on the fix</text>
+
+  <rect x="1054" y="416" width="172" height="30" rx="6" fill="#FBE7C2" stroke="#C2751A" stroke-width="1.2"/>
+  <text x="1140" y="435" text-anchor="middle" font-size="11.5" fill="#8A4B00">A · finding then fix</text>
+  <rect x="1054" y="452" width="172" height="30" rx="6" fill="#FBE7C2" stroke="#C2751A" stroke-width="1.2"/>
+  <text x="1140" y="471" text-anchor="middle" font-size="11.5" fill="#8A4B00">B · fix then finding</text>
+
+  <text x="1140" y="504" text-anchor="middle" font-size="11" font-weight="600" fill="#23303B">both orders must agree</text>
+  <text x="1140" y="524" text-anchor="middle" font-size="11" fill="#2E7D32">agree, trust the verdict</text>
+  <text x="1140" y="543" text-anchor="middle" font-size="10.5" fill="#B23B3B">disagree, low_confidence</text>
+  <text x="1140" y="557" text-anchor="middle" font-size="9.5" fill="#6B7280">(routed to a human)</text>
+</svg>

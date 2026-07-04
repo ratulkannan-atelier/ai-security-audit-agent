@@ -1,0 +1,53 @@
+# Machine-readable ground-truth answer key for grading.
+# Kept outside scan scope (D6).
+scan_config:
+  gitleaks: "gitleaks dir demo_repo"
+  checkov: "checkov -d demo_repo/terraform --check CKV_AWS_62,CKV_AWS_63,CKV_AWS_355,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV2_AWS_6,CKV_AWS_24,CKV_AWS_16,CKV_AWS_145"
+  trivy: "trivy fs --scanners vuln demo_repo/app"
+must_fire:
+  - id: P1
+    problem: exposed_secrets
+    tool: gitleaks
+    rules: [aws-access-token]
+    locations: [terraform/variables.tf, app/config.py]
+    severity: Critical
+    severity_source: assigned
+  - id: P2
+    problem: over_permissioned_access
+    tool: checkov
+    rules: [CKV_AWS_62, CKV_AWS_63, CKV_AWS_355]
+    resources: [aws_iam_policy.wildcard_policy]
+    severity: High
+    severity_source: assigned
+  - id: P3
+    # Resolved to Critical from High to Critical via D11 round-up rule
+    problem: public_exposure
+    tool: checkov
+    rules: [CKV_AWS_53, CKV_AWS_54, CKV_AWS_55, CKV_AWS_56, CKV2_AWS_6, CKV_AWS_24]
+    resources: [aws_s3_bucket.public_unencrypted_bucket, aws_security_group.vulnerable_ssh_sg]
+    severity: Critical
+    severity_source: assigned
+  - id: P4
+    problem: missing_encryption
+    tool: checkov
+    rules: [CKV_AWS_16, CKV_AWS_145]
+    resources: [aws_db_instance.unencrypted_db, aws_s3_bucket.public_unencrypted_bucket]
+    severity: Medium
+    severity_source: assigned
+  - id: P5
+    problem: vulnerable_dependency
+    tool: trivy
+    finding: {package: PyYAML, version: 5.3.1, cve: CVE-2020-14343, fixed: "5.4"}
+    location: app/requirements.txt
+    severity: Critical
+    severity_source: tool
+must_stay_silent:
+  - id: C1
+    resource: aws_iam_policy.scoped_policy
+    passes: [CKV_AWS_62, CKV_AWS_63, CKV_AWS_355]
+  - id: C2
+    resource: aws_s3_bucket.clean_private_encrypted_bucket
+    passes: [CKV_AWS_53, CKV_AWS_54, CKV_AWS_55, CKV_AWS_56, CKV2_AWS_6, CKV_AWS_145]
+  - id: C3
+    package: six==1.17.0
+    tool: trivy

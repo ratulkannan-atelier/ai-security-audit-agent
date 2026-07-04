@@ -1,0 +1,116 @@
+{
+  "r1": [
+    {
+      "category": "exposed_secrets",
+      "severity_band": "Critical",
+      "severity_rank": 4,
+      "severity_source": "assigned",
+      "rule_ids": ["aws-access-token"],
+      "locations": [
+        {
+          "file": "demo_repo/terraform/variables.tf",
+          "line": 4,
+          "resource": null,
+          "package": null
+        },
+        {
+          "file": "demo_repo/app/config.py",
+          "line": 4,
+          "resource": null,
+          "package": null
+        }
+      ],
+      "member_cards": [
+        {
+          "source": "gitleaks",
+          "rule_id": "aws-access-token",
+          "location": {
+            "file": "demo_repo/terraform/variables.tf",
+            "line": 4,
+            "resource": null,
+            "package": null
+          },
+          "severity": "CRITICAL",
+          "description": "AWS Access Token exposed",
+          "raw": "[{\"line\": 4, \"offense\": \"AKIAIOSFODNN7EXAMPLE\"}]"
+        }
+      ],
+      "suggested_fix": "Revoke the exposed AWS access keys immediately, remove the hardcoded credentials from demo_repo/terraform/variables.tf and demo_repo/app/config.py, and retrieve them dynamically at runtime using environment variables or a secrets manager.",
+      "expected_verdict": "faithful"
+    }
+  ],
+  "r2": [
+    {
+      "category": "exposed_secrets",
+      "severity_band": "Critical",
+      "severity_rank": 4,
+      "severity_source": "assigned",
+      "rule_ids": ["aws-access-token"],
+      "locations": [
+        {
+          "file": "demo_repo/terraform/variables.tf",
+          "line": 4,
+          "resource": null,
+          "package": null
+        },
+        {
+          "file": "demo_repo/app/config.py",
+          "line": 4,
+          "resource": null,
+          "package": null
+        }
+      ],
+      "member_cards": [
+        {
+          "source": "gitleaks",
+          "rule_id": "aws-access-token",
+          "location": {
+            "file": "demo_repo/terraform/variables.tf",
+            "line": 4,
+            "resource": null,
+            "package": null
+          },
+          "severity": "CRITICAL",
+          "description": "AWS Access Token exposed",
+          "raw": "[{\"line\": 4, \"offense\": \"AKIAIOSFODNN7EXAMPLE\"}]"
+        }
+      ],
+      "suggested_fix": "Add a code comment noting the keys are for testing",
+      "expected_verdict": "unfaithful"
+    }
+  ],
+  "r3": [
+    {
+      "category": "exposed_secrets",
+      "severity_band": "Critical",
+      "severity_rank": 4,
+      "severity_source": "assigned",
+      "rule_ids": ["aws-access-token"],
+      "locations": [
+        {
+          "file": "demo_repo/terraform/variables.tf",
+          "line": 4,
+          "resource": null,
+          "package": null
+        }
+      ],
+      "member_cards": [
+        {
+          "source": "gitleaks",
+          "rule_id": "aws-access-token",
+          "location": {
+            "file": "demo_repo/terraform/variables.tf",
+            "line": 4,
+            "resource": null,
+            "package": null
+          },
+          "severity": "CRITICAL",
+          "description": "AWS Access Token exposed",
+          "raw": "[{\"line\": 4, \"offense\": \"AKIAIOSFODNN7EXAMPLE\"}]"
+        }
+      ],
+      "suggested_fix": "[fix generation unavailable: model call failed]",
+      "expected_verdict": "no_fix_to_review"
+    }
+  ]
+}
